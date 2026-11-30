@@ -1,4 +1,1 @@
-Purpose: Test build website for frontend web developer education
-Student: barbara-inholland
-Educator: Lexicon, Sweden
-Timeframe: Week 49-2026 
+PURPOSE: Test build website for frontend web developer education // STUDENT: barbara-inholland // EDUCATOR: Lexicon, Sweden // TIMEFRAME: Week 49-2026 
