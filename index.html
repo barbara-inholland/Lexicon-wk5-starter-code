@@ -29,14 +29,15 @@
         </a>
         
         <!-- HEADER - 2.NAVIGATION -->
-        <nav class="site-nav" aria-label="Site navigation"></nav>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Events</a></li>
-            <li><a href="#">Categories</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>    
+        <nav class="site-nav" aria-label="Site navigation">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>  
+        </nav>  
        
         <!-- HEADER - 3.SEARCH -->
         <!-- spyglass icon 
@@ -52,11 +53,11 @@
     </header>
 
 
-    <!-- MAIN CONTENT - 1.HERO, 2.EVENTFINDER, 3.POPULAR EVENTS, AND 4.USP -->    -->
+    <!-- MAIN CONTENT - 1.HERO, 2.EVENTFINDER, 3.POPULAR EVENTS, AND 4.USP -->
     <main>
         <!-- MAIN CONTENT - 1.HERO -->
         <section class="hero" aria-labelledby="hero-title">
-            <div class="hero__intro"></div>
+            <div class="hero__intro">
                 <!-- CHECK: Update to tag? -->
                 <p>Discover. Experience. Remember. </p>
                 <h1>Find local events you'll love</h1>
@@ -72,13 +73,32 @@
         <section class="event-finder" aria-labelledby="event-finder-title">
             <h2 id="event-finder-title">Find the right event</h2>
             <form>
-                <input type="text" placeholder="Search terms" />
-                <select>
-                    <option>Keyword</option>
-                    <option>Category</option>
-                    <option>Date</option>
-                   </select>
-                <input type="date" />
+                <div>
+                    <label for="search-terms">Search terms</label>
+                    <input
+                        type="text"
+                        id="search-terms"
+                        name="search-terms"
+                        placeholder="What are you looking for?">
+                </div>
+                
+                <div>
+                    <label for="search-category">Category</label>
+                    <select id="search-category" name="search-category">
+                        <option value="">All categories</option>
+                        <option value="concert">Concert</option>
+                        <option value="market">Market</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="family">Family</option>
+                        <option value="sport">Sport</option>
+                    </select>
+                </div>
+
+                 <div>
+                    <label for="search-date">Date</label>
+                    <input type="date" id="search-date" name="date">
+                </div>
+            
                 <button type="submit">Search Events</button>
             </form>
         </section>
@@ -194,7 +214,6 @@
     </main>
 
     <!-- FOOTER - 1.COMPANY INFO & SoMe, 2.FOOTER NAV, AND 3.CONTACT DETAILS -->
-    <footer>
         <footer class="site-footer" aria-labelledby="footer-title">
             <!-- FOOTER - 1.COMPANY INFO & SoMe -->
             <!-- ADD: Company logo -->
