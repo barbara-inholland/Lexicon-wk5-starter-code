@@ -119,19 +119,83 @@
 
         <!-- MAIN CONTENT - 3.POPULAR EVENTS -->
         <section class="popular-events" aria-labelledby="popular-events-title">
-            <h2 id="popular-events-title">Popular Events</h2>
-            <a href="#">See all events</a>
-            <!-- TO BE ADDED: Event cards -->
-            <!-- Kategori
-            Alla kategorier
-            Konsert
-            Marknad
-            Workshop
-            Familj
-            Sport / Hälsa
-            Datum
-            Sök evenemang -->
+            <div class="popular-events__header">
+                <h2 id="popular-events-title">Popular Events</h2>
+                <a href="#">See all events</a>
+            </div>  
 
+            <div class="event-grid">
+                <!--Example event card
+                    article = self contained content
+                    class = CSS class for styling
+                    image, alt = screenreader text for image
+                    div = grouping content (category and date can be shown on the same row)
+                    span = for marking the category seperately from the date
+                    time datetime = readable for both people (layout, 24 May) and machines (2027-05-26) 
+                    heading h3, as the event title is a subheading of the section heading h2
+                    p class = for styling the location of the event -->
+
+                <article class="event-card">
+                    <img src="images/Castle.jpg" alt="Majestic castle of Pustervik">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Tour</span>
+                        <time datetime="2027-05-24">May, 24</time>
+                    </div>
+                    <h3>Visit Pustervik Castle</h3>
+                    <p class="event-card__location">Pustervik, Göteborg</p>
+                </article>
+                
+                <article class="event-card">
+                    <img src="images/Dawn walk.jpg" alt="Dawn walk in the park">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Activity</span>
+                        <time datetime="2027-05-25">May, 25</time>
+                    </div>
+                    <h3>Early morning walk</h3>
+                    <p class="event-card__location">Slottsskogen, Göteborg</p>
+                </article>
+
+                <article class="event-card">
+                    <img src="images/Online workshop.jpg" alt="Online workshop on digital marketing">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Workshop</span>
+                        <time datetime="2027-05-26">May, 26</time>
+                    </div>
+                    <h3>Online Workshop: Digital Marketing</h3>
+                    <p class="event-card__location">Online meeting</p>
+                </article>
+
+                <article class="event-card">
+                    <img src="images/Innercore.jpg" alt="See the light at the end of the tunnel">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Course</span>
+                        <time datetime="2027-05-26">May, 26</time>
+                    </div>
+                    <h3>Innercore: See the Light</h3>
+                    <p class="event-card__location">Studio Lera, Göteborg</p>
+                </article>
+
+                <article class="event-card">
+                    <img src="images/Tea ceremony.jpg" alt="Drinking a cup of tea together">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Social</span>
+                        <time datetime="2027-06-01">June, 1</time>
+                    </div>
+                    <h3>Tea Ceremony</h3>
+                    <p class="event-card__location">Slottsskogen, Göteborg</p>
+                </article>
+
+                 <article class="event-card">
+                    <img src="images/Forest stroll.jpg" alt="Path next to the forest">
+                    <div class="event-card__details">
+                        <span class="event-card__category">Activity</span>
+                        <time datetime="2027-05-26">May, 26</time>
+                    </div>
+                    <h3>Forrest Stroll</h3>
+                    <p class="event-card__location">Pustervik, Göteborg</p>
+                </article>
+            </div>
+           
             <!-- heart icon 
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,47 +204,7 @@
             </path>
             </svg> -->
 
-            <!-- <article class="event-card">
-                    Concert
-                    24 maj
-                    Indie Night med Nova Sun
-                    Pustervik, Göteborg
-                </article>
-
-                <article class="event-card">
-                    Market
-                    25 maj
-                    Vårmarknad i Slottsskogen
-                    Slottsskogen, Göteborg
-                </article>
-
-                <article class="event-card">
-                    Workshop
-                    27 maj
-                    Keramikkurs för nybörjare
-                    Studio Lera, Göteborg
-                </article>
-
-                <article class="event-card">
-                    Family
-                    31 maj
-                    Barnteater: Den lilla sjöjungfrun
-                    Folkteatern, Göteborg
-                </article>
-
-                <article class="event-card">
-                    Sport
-                    1 juni
-                    Morgonlöpning & frukost
-                    Slottsskogen, Göteborg
-                </article>
-
-                <article class="event-card">
-                    Concert
-                    3 juni
-                    Jazzkväll på Vasateatern
-                    Vasateatern, Göteborg
-                </article> --> 
+            
         </section>
 
         <!-- MAIN CONTENT - 4.USP -->

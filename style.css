@@ -162,3 +162,51 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     white-space: nowrap;
     border: 0;
 }
+
+/* MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS */
+.popular-events__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.event-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.event-card__details {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.event-card h3 {
+    margin: 0.5rem 0;
+}
+
+.event-card__location {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -83,4 +83,4 @@ Briefly tell us:
 See COPYRIGHT.md for details.
 
 **Third-Party Materials:** Third-party resources (for example fonts, icons or images) remain subject to their respective licenses and attribution requirements. 
-SOURCES // TO BE ADDED
+SOURCES: The logo was created by AI, the pictures are from https://picsum.photos/.
