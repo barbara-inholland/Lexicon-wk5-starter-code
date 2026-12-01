@@ -210,37 +210,37 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
         grid-template-columns: 1fr;
     }
 }
-<!-- MAIN CONTENT - 4.USP -->
+<!-- MAIN CONTENT - 4.USP (features) -->
 .features {
-    background-color: #f2f4f6; /* Choose the section's background color */
-    padding: 3rem 1.5rem;
+    background-color: #EEFAF4; /* Choose the section's background color */
+    padding: 3rem 1.5rem; /* Padding in the section, 3rem for top and bottom, 1.5rem for left and right */
 }
 
-.features__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+.features__inner { /* Container for the feature cards */
+    max-width: 1200px; /* Maximum width of the container */
+    margin: 0 auto; /* Centers the container horizontally, e.g. when the screen is wider than the container */
+    display: grid; /* The children (feature cards) get a grid layout */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns, each taking up equal space, minmax for shrinkage, if the content is longer than the width */
+    gap: 2rem; /* Space between the feature cards */
 }
 
-.feature-card {
-    display: flex;
-    align-items: flex-start;
+.feature-card { /* The block that contains a icon and text block */
+    display: flex; /* The children (icon and text block) get a flex layout, are displayed on one row */
+    align-items: flex-start; /* keeps the icon at the top, aligned with the top of the text block */
     gap: 1rem;
 }
 
-.feature-card__icon {
-    flex: 0 0 3.5rem;
-    width: 3.5rem;
+.feature-card__icon { /* the colored background box that contains the icon */
+    flex: 0 0 3.5rem; /* keeps the icon box from growing or shrinking in the flex layout */
+    width: 3.5rem; /* together with the height makes the icon box square */
     height: 3.5rem;
-    display: grid;
-    place-items: center;
-    border-radius: 0.75rem;
-    background-color: #e4ecf5; /* Choose the icon's background color */
+    display: grid; 
+    place-items: center; /* centers the icon inside the box */
+    border-radius: 50%; /* Circular shape of the icon box */
+    background-color: #D0ECDF; /* Choose the icon's background color */
 }
 
-.feature-card__icon svg {
+.feature-card__icon svg { /*the icon drawing inside feature-card__icon */
     width: 1.75rem;
     height: 1.75rem;
 }
