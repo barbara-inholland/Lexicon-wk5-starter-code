@@ -37,7 +37,26 @@
     --spacing: 0.25rem;
 }
 
+/* RESET - Remove default browser styles and set up a clean slate for styling */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
 
 /* ==========================================
     Basic reset & typography
@@ -46,7 +65,6 @@
 * {
     margin: 0;
     padding: 0;
-    font: inherit;
 
     box-sizing: border-box;
 }
@@ -162,6 +180,90 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     white-space: nowrap;
     border: 0;
 }
+
+/* HEADER - 1.LOGO, 2.NAVIGATION, 3.SEARCH, AND 4.CREATE ACCOUNT */
+.site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem;
+    background-color: var(--white);
+}
+
+.site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-900);
+    text-decoration: none;
+    justify-self: start;
+}
+
+.site-header__logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+}
+
+.site-header__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.site-nav a {
+    color: var(--gray-600);
+    white-space: nowrap;
+}
+
+.site-nav a.current {
+    color: var(--purple-600);
+}
+
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+
+.site-header__search {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--purple-600);
+    cursor: pointer;
+}
+
+.site-header__search svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.btn--primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--purple-600);
+    color: var(--white);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 
 /* MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS */
 .popular-events__header {
