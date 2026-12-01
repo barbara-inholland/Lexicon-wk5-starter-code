@@ -260,3 +260,55 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
         grid-template-columns: 1fr;
     }
 }
+
+
+/* FOOTER - 1.COMPANY INFO & SoMe, 2.FOOTER NAV, AND 3.CONTACT DETAILS */
+.site-footer {
+    background-color: #0E111F;
+    color: #fff;
+    padding: 3rem 1.5rem;
+}
+
+.site-footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-brand__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-brand__logo h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.footer-brand__icon {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+}
+
+.footer-social {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.footer-social a {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+}
+
+.footer-social a:hover {
+    background-color: #fff;
+    color: #0E111F;
+}
