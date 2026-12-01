@@ -312,3 +312,35 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     background-color: #fff;
     color: #0E111F;
 }
+
+.site-footer__inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 4fr 2fr 2fr 2fr;
+    gap: 0;
+}
+
+.footer-column__title {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-column a,
+.footer-column address a {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: #648797;
+    font-style: normal;
+    text-align: left;
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    color: #fff;
+}
