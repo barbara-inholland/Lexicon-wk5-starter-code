@@ -166,40 +166,40 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 /* MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS */
 .popular-events__header {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /*puts the heading at the left and the link at the right, leaving space between */
     align-items: center;
     gap: 1rem;
 }
 
 .event-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns, each taking up equal space, minmax for shrinkage, if the content is longer than the width */
+    gap: 1.5rem; /* gap between the cards, horizontal and vertical */
 }
 
 .event-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    display: block; /* removes the default inline spacing below images */
+    width: 100%; /* makes the image take up the full width of its container/card */
+    aspect-ratio: 16 / 9; /* landscape, keeps the image in proportion */
+    object-fit: cover; /* image keeps proportions and fills the container, cropping if necessary */
 }
 
-.event-card__details {
-    display: flex;
+.event-card__details { /*styling of the container that holds the category and date */
+    display: flex; /* category and date on one row*/
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.75rem;
+    margin-top: 0.75rem; /* adds space above the details container, so the image doesn't touch it */
 }
 
 .event-card h3 {
-    margin: 0.5rem 0;
+    margin: 0.5rem 0; /* adds space around the header, 0.5 for top and bottom, 0 for left and right */
 }
 
 .event-card__location {
-    margin: 0;
+    margin: 0; /* sets the margin to 0, opposed to the browsers default margin for a p */
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px) { /* check viewport with, when the screen is 700px or smaller, the grid will have 2 columns instead of 3 */
     .event-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
