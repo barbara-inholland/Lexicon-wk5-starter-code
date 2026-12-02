@@ -1,3 +1,11 @@
+/* To be developed (latest update: 2026-12-02:
+1. Finish basic css styling for the website, including layout, typography, colors, and spacing. This includes creating a consistent design system and ensuring that the website is visually appealing and easy to navigate.
+2. Accesibility: Ensure that the website is accessible to all users, including those with disabilities. This includes using semantic HTML, providing alternative text for images, and ensuring sufficient color contrast.
+3. Responsiveness: Ensure that the website is responsive and provides a good user experience on all device sizes. This includes using flexible layouts, media queries, and scalable images.
+4. Darkmode: Implement a dark mode option for users who prefer a darker color scheme. This can be achieved using CSS media queries or a toggle switch that changes the theme. 
+5. Code cleanup: Remove any unused or redundant code to improve maintainability and performance. Possibly remove comments that are added for learning purposes, and ensure that the code is well-organized and easy to read.
+*/
+
 :root {
     /* Fonts */
     --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
@@ -37,36 +45,22 @@
     --spacing: 0.25rem;
 }
 
-/* ========= RESET - Remove default browser styles and set up a clean slate for styling ========== */
+/* ========= RESET - Remove default browser styles ========== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body,
-h1,
-h2,
-h3,
-p {
-  margin: 0;
+* {
+    margin: 0;
+    padding: 0;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 700;
-}
-
-/* ==========================================
-    Basic reset & typography
-   ========================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-
-    box-sizing: border-box;
+    font-weight: 700;
 }
 
 img {
@@ -86,7 +80,7 @@ ul {
 
 
 html {
-    color-scheme: dark light;
+    color-scheme: light; /* Light mode */
 }
 
 /*** Global/base styles ***/
@@ -111,8 +105,6 @@ p {
     text-wrap: pretty;
 }
 
-
-
 /* Custom premium scrollbar */
 ::-webkit-scrollbar {
     width: 10px;
@@ -132,13 +124,6 @@ p {
     background: var(--purple-400);
 }
 
-
-/* Kevin Powell's content-grid layout pattern */
-/*
-See these for more info:
-https://www.youtube.com/watch?v=c13gpBrnGEw
-https://www.youtube.com/watch?v=cf-J4ffMBfo
-*/
 .content-grid {
     --padding-inline: calc(var(--spacing) * 6);
     --content-max-width: 75rem;
@@ -148,7 +133,12 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
     display: grid;
     grid-template-columns:
-        [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] minmax(min(100% - (var(--padding-inline) * 2), var(--content-max-width)), 1fr) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
+        [full-width-start] minmax(var(--padding-inline), 1fr) 
+        [breakout-start] minmax(0, var(--breakout-size)) 
+        [content-start] minmax(min(100% - (var(--padding-inline) * 2), var(--content-max-width)), 1fr) 
+        [content-end] minmax(0, var(--breakout-size)) 
+        [breakout-end] minmax(var(--padding-inline), 1fr) 
+        [full-width-end];
 }
 
 .content-grid> :not(.breakout, .full-width),
@@ -179,6 +169,22 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* Shared primary BUTTON for the header, hero, and event finder */
+.btn--primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--purple-600);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer; /* Shows a pointer cursor over the button. */
 }
 
 /* ========= HEADER - 1.LOGO, 2.NAVIGATION, 3.SEARCH, AND 4.CREATE ACCOUNT ========== */
@@ -252,29 +258,16 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     height: 1.5rem;
 }
 
-.btn--primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.25rem;
-    border-radius: 0.5rem;
-    background-color: var(--purple-600);
-    color: var(--white);
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-
 /* ========= MAIN CONTENT - 2.EVENTFINDER ========== */
 
-.event-finder { /* eventfinder section background */
-    background-color: var(--indigo-100);
-    padding: 3rem 1.5rem; /* 3 vertical padding, 1.5 horizontal padding - keeps it away from the screen edges */
+.event-finder { 
+    background-color: var(--indigo-100); /* eventfinder section background */
+    padding: 3rem 1.5rem; /*  Vertical (3) and horizontal (1.5) spacing around the content */
 }
 
 .event-finder h2,
 .event-finder form {
-    width: min(100%, 75rem); /* shrink instead of overflow */
+    width: min(100%, 75rem); /* shrink to fit instead of overflow */
     margin-inline: auto;
 }
 
@@ -285,7 +278,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 
 .event-finder form { 
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto; /* creating 3 columns for the input selectors and auto for the button */
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto; /* creating equal columns (3), and auto for the button */
     align-items: end;
     gap: 1rem;
 }
@@ -314,58 +307,43 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     font: inherit; /* use the page font */ 
 }
 
-.btn--primary { /*styling of the buttons */
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.25rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background-color: var(--purple-600);
-    color: var(--white);
-    font: inherit;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer; /* arrow changes to hand when you are on the button */
-}
-
 /* ========= MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS ========== */
 .popular-events__header {
     display: flex;
-    justify-content: space-between; /*puts the heading at the left and the link at the right, leaving space between */
+    justify-content: space-between; /*puts the heading at the left and the link at the right (and space inbetween) */
     align-items: center;
     gap: 1rem;
 }
 
 .event-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns, each taking up equal space, minmax for shrinkage, if the content is longer than the width */
-    gap: 1.5rem; /* gap between the cards, horizontal and vertical */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Equal columns (3) that can shrink to fit (minmax). */
+    gap: 1.5rem; /* Horizontal and vertical space between the cards */
 }
 
 .event-card img {
-    display: block; /* removes the default inline spacing below images */
-    width: 100%; /* makes the image take up the full width of its container/card */
-    aspect-ratio: 16 / 9; /* landscape, keeps the image in proportion */
-    object-fit: cover; /* image keeps proportions and fills the container, cropping if necessary */
+    display: block; /* Removes the default inline spacing below images */
+    width: 100%; /* Makes the image take up the full width of its container (card) */
+    aspect-ratio: 16 / 9; /* Landscape, keeps the image in proportion */
+    object-fit: cover; /* Fills the area (container), cropping if necessary */
 }
 
-.event-card__details { /*styling of the container that holds the category and date */
-    display: flex; /* category and date on one row*/
+.event-card__details { /* Container for category and date (for styling) */
+    display: flex; /* Places category and date on one row*/
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.75rem; /* adds space above the details container, so the image doesn't touch it */
+    margin-top: 0.75rem; /* Adds space above the details (so image doesn't touch it) */
 }
 
 .event-card h3 {
-    margin: 0.5rem 0; /* adds space around the header, 0.5 for top and bottom, 0 for left and right */
+    margin: 0.5rem 0; /* Adds vertical space around the heading (0.5 for top and bottom, 0 for left and right) */
 }
 
 .event-card__location {
-    margin: 0; /* sets the margin to 0, opposed to the browsers default margin for a p */
+    margin: 0; /* Removes the browser's default paragraph margin */
 }
 
-@media (max-width: 700px) { /* check viewport with, when the screen is 700px or smaller, the grid will have 2 columns instead of 3 */
+@media (max-width: 700px) { /* Check viewport width: screen is 700px or smaller, the grid will have 2 columns instead of 3 */
     .event-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -376,37 +354,38 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
         grid-template-columns: 1fr;
     }
 }
+
 /* ========= MAIN CONTENT - 4.USP (features) ========== */
 .features {
     background-color: var(--mint-50); /* Choose the section's background color */
-    padding: 3rem 1.5rem; /* Padding in the section, 3rem for top and bottom, 1.5rem for left and right */
+    padding: 3rem 1.5rem; /* Padding in the section (3rem for top & bottom, 1.5rem for left and right) */
 }
 
 .features__inner { /* Container for the feature cards */
     max-width: 1200px; /* Maximum width of the container */
-    margin: 0 auto; /* Centers the container horizontally, e.g. when the screen is wider than the container */
+    margin: 0 auto; /* Centers the container horizontally (e.g. when the screen is wider than the container) */
     display: grid; /* The children (feature cards) get a grid layout */
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columns, each taking up equal space, minmax for shrinkage, if the content is longer than the width */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Equal columns (3), minmax for shrinkage (if content is longer than the width) */
     gap: 2rem; /* Space between the feature cards */
 }
 
-.feature-card { /* The block that contains a icon and text block */
+.feature-card { /* Block containing an icon and text */
     display: flex; /* The children (icon and text block) get a flex layout, are displayed on one row */
-    align-items: flex-start; /* keeps the icon at the top, aligned with the top of the text block */
+    align-items: flex-start; /* Keeps the icon aligned with the top of the text */
     gap: 1rem;
 }
 
-.feature-card__icon { /* the colored background box that contains the icon */
-    flex: 0 0 3.5rem; /* keeps the icon box from growing or shrinking in the flex layout */
-    width: 3.5rem; /* together with the height makes the icon box square */
+.feature-card__icon { /* Colored background box containing the icon */
+    flex: 0 0 3.5rem; /* Keeps the icon box from growing or shrinking (in the flex layout) */
+    width: 3.5rem; /* In combination with the height makes the icon box square */
     height: 3.5rem;
     display: grid; 
-    place-items: center; /* centers the icon inside the box */
-    border-radius: 50%; /* Circular shape of the icon box */
-    background-color: var(--mint-200); /* Choose the icon's background color */
+    place-items: center; /* Centers the icon inside the box */
+    border-radius: 50%; /* Makes the icon box into a circular shape */
+    background-color: var(--mint-200); /* Icon's background color */
 }
 
-.feature-card__icon svg { /*the icon drawing inside feature-card__icon */
+.feature-card__icon svg { /* The icon drawing inside feature-card__icon */
     width: 1.75rem;
     height: 1.75rem;
 }
@@ -427,7 +406,6 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     }
 }
 
-
 /* ========= FOOTER - 1.COMPANY INFO & SoMe, 2.FOOTER NAV, AND 3.CONTACT DETAILS ========== */
 .site-footer {
     background-color: var(--gray-950);
@@ -436,8 +414,12 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 .site-footer__inner {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 4fr 2fr 2fr 2fr;
+    gap: 0;
 }
 
 .footer-brand__logo {
@@ -479,15 +461,6 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     color: var(--gray-950);
 }
 
-.site-footer__inner {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 4fr 2fr 2fr 2fr;
-    gap: 0;
-}
-
 .footer-column__title {
     margin: 0 0 1rem;
     color: var(--white);
@@ -497,14 +470,16 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     text-transform: uppercase;
 }
 
-.footer-column a,
-.footer-column address a {
-    display: block;
-    margin-bottom: 0.75rem;
-    color: var(--blue-300);
+.footer-column a { /* Footer links (all <a> tags inside footer-column) */
+    color: var(--gray-400);
     font-style: normal;
     text-align: left;
     text-decoration: none;
+}
+
+.footer-column > a { /* Footer links that are direct children of the footer-column (addresslink has own styling) */
+    display: block;
+    margin-bottom: 0.75rem;
 }
 
 .footer-column a:hover {
