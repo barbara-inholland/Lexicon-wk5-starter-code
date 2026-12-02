@@ -37,7 +37,7 @@
     --spacing: 0.25rem;
 }
 
-/* RESET - Remove default browser styles and set up a clean slate for styling */
+/* ========= RESET - Remove default browser styles and set up a clean slate for styling ========== */
 *,
 *::before,
 *::after {
@@ -181,7 +181,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
     border: 0;
 }
 
-/* HEADER - 1.LOGO, 2.NAVIGATION, 3.SEARCH, AND 4.CREATE ACCOUNT */
+/* ========= HEADER - 1.LOGO, 2.NAVIGATION, 3.SEARCH, AND 4.CREATE ACCOUNT ========== */
 .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -265,7 +265,71 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 
-/* MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS */
+/* ========= MAIN CONTENT - 2.EVENTFINDER ========== */
+
+.event-finder { /* eventfinder section background */
+    background-color: var(--indigo-100);
+    padding: 3rem 1.5rem; /* 3 vertical padding, 1.5 horizontal padding - keeps it away from the screen edges */
+}
+
+.event-finder h2,
+.event-finder form {
+    width: min(100%, 75rem); /* shrink instead of overflow */
+    margin-inline: auto;
+}
+
+.event-finder h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+.event-finder form { 
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto; /* creating 3 columns for the input selectors and auto for the button */
+    align-items: end;
+    gap: 1rem;
+}
+
+.event-finder form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.event-finder label {
+    font-weight: 600; /* similar to bold */ 
+}
+
+.event-finder input,
+.event-finder select { /* layout of the inputfields, dropdown list, etc. */
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.75rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    background-color: var(--white);
+    color: var(--gray-900);
+    font: inherit; /* use the page font */ 
+}
+
+.btn--primary { /*styling of the buttons */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--purple-600);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer; /* arrow changes to hand when you are on the button */
+}
+
+/* ========= MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS ========== */
 .popular-events__header {
     display: flex;
     justify-content: space-between; /*puts the heading at the left and the link at the right, leaving space between */
@@ -312,7 +376,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
         grid-template-columns: 1fr;
     }
 }
-<!-- MAIN CONTENT - 4.USP (features) -->
+/* ========= MAIN CONTENT - 4.USP (features) ========== */
 .features {
     background-color: var(--mint-50); /* Choose the section's background color */
     padding: 3rem 1.5rem; /* Padding in the section, 3rem for top and bottom, 1.5rem for left and right */
@@ -364,7 +428,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
 }
 
 
-/* FOOTER - 1.COMPANY INFO & SoMe, 2.FOOTER NAV, AND 3.CONTACT DETAILS */
+/* ========= FOOTER - 1.COMPANY INFO & SoMe, 2.FOOTER NAV, AND 3.CONTACT DETAILS ========== */
 .site-footer {
     background-color: var(--gray-950);
     color: var(--white);
