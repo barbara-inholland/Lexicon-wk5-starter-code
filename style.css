@@ -172,7 +172,7 @@ p {
 }
 
 /* Shared primary BUTTON for the header, hero, and event finder */
-.btn--primary {
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -185,6 +185,12 @@ p {
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer; /* Shows a pointer cursor over the button. */
+}
+
+.btn--primary {
+    background-color: var(--purple-600);
+    border-color: var(--purple-600);
+    color: var(--white);
 }
 
 .btn--secondary {
@@ -276,10 +282,62 @@ p {
     padding: 3rem 1.5rem;
 }
 
+.hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.hero__banner {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--purple-100);
+    color: var(--purple-800);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .hero__actions { /* Makes the buttons in the hero section appear next to each other instead of on top of each other */
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+}
+
+.hero__images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    justify-self: end;
+    width: 100%;
+}
+
+.hero__stack {
+    display: grid;
+    gap: 2rem;
+}
+
+.hero__image {
+    width: 100%;
+    border-radius: 1rem;
+    object-fit: cover;
+}
+
+.hero__image--rectangle {
+    height: 100%;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__image--rectangle {
+        height: auto;
+        aspect-ratio: 400 / 832;
+    }
 }
 
 /* ========= MAIN CONTENT - 2.EVENTFINDER ========== */
