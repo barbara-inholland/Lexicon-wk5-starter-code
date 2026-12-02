@@ -511,6 +511,14 @@ p {
     gap: 0;
 }
 
+.footer-brand__description {
+    max-width: 20em; /* Ems (20) is the maximum width of the description text, so it doesn't stretch too far across the screen */
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem; /* Adds space between the description and the social media icons */
+    color: var(--gray-300);
+    line-height: 1.5;
+}
+
 .footer-brand__logo {
     display: inline-flex;
     align-items: center;
@@ -532,7 +540,7 @@ p {
 
 .footer-social {
     display: flex;
-    gap: 0.75rem;
+    gap: 1rem; /* Space between the social media icons in the footer */
 }
 
 .footer-social a {
@@ -540,9 +548,9 @@ p {
     height: 2.5rem;
     display: grid;
     place-items: center;
-    border: 1px solid var(--white);
+    border: 1px solid var(--gray-300);
     border-radius: 50%;
-    color: var(--white);
+    color: var(--gray-300);
 }
 
 .footer-social a:hover {
@@ -550,9 +558,13 @@ p {
     color: var(--gray-950);
 }
 
+.footer-column {
+    line-height: 1.5;
+}
+
 .footer-column__title {
     margin: 0 0 1rem;
-    color: var(--white);
+    color: var(--gray-300);
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -573,4 +585,27 @@ p {
 
 .footer-column a:hover {
     color: var(--white);
+}
+
+.footer-column address {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-style: normal;
+}
+
+@media (max-width: 800px) {
+    .site-footer__inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer__inner {
+        grid-template-columns: 1fr;
+    }
 }
