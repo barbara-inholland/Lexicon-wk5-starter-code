@@ -239,11 +239,13 @@ p {
 
 .site-nav a {
     color: var(--gray-600);
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .site-nav a.current {
     color: var(--purple-600);
+    font-weight: 700;
 }
 
 .site-header__actions {
