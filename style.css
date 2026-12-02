@@ -199,13 +199,25 @@ p {
     border: 1px solid var(--purple-600);
 }
 
+/* Keyboard focus indicator for links, buttons, and icons */
+a:focus-visible, /* Every link */
+button:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--purple-600); /* Outline around the link */
+    outline-offset: 3px; /* Space between the outline and the link (so they don't touch) */
+}
+
+.site-footer a:focus-visible,
+.footer-social a:focus-visible {
+    outline-color: var(--white);
+}
 /* ========= HEADER - 1.LOGO, 2.NAVIGATION, 3.SEARCH, AND 4.CREATE ACCOUNT ========== */
 .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 2rem;
-    max-width: 75rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding: 1rem 1.5rem;
     background-color: var(--white);
@@ -279,7 +291,7 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 3rem;
-    max-width: 75rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding: 3rem 1.5rem;
 }
@@ -396,11 +408,28 @@ p {
 }
 
 /* ========= MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS ========== */
+.popular-events { /* Section for popular events */
+    max-width: 78rem; /* Maximum width of the section, similar to the hero and event finder */
+    margin-inline: auto; /* Centers the section horizontally (e.g. when the screen is wider than the section) */
+    padding: 3rem 1.5rem;
+}
+
+.popular-events h2 {
+    font-size: 1.75rem;
+}
+
 .popular-events__header {
     display: flex;
     justify-content: space-between; /*puts the heading at the left and the link at the right (and space inbetween) */
     align-items: center;
     gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.popular-events__header a {
+    color: var(--purple-600);
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .event-grid {
@@ -574,8 +603,6 @@ p {
 .footer-column a { /* Footer links (all <a> tags inside footer-column) */
     color: var(--gray-400);
     font-style: normal;
-    text-align: left;
-    text-decoration: none;
 }
 
 .footer-column > a { /* Footer links that are direct children of the footer-column (addresslink has own styling) */
