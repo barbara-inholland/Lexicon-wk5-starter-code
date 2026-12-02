@@ -309,14 +309,14 @@ p {
 .hero__images {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 1rem;
     justify-self: end;
     width: 100%;
 }
 
 .hero__stack {
     display: grid;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 .hero__image {
