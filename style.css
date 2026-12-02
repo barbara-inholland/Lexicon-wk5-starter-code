@@ -302,6 +302,10 @@ p {
     text-transform: uppercase;
 }
 
+.hero__text {
+    color: var(--gray-600);
+}
+
 .hero__actions { /* Makes the buttons in the hero section appear next to each other instead of on top of each other */
     display: flex;
     flex-wrap: wrap;
@@ -442,7 +446,7 @@ p {
 /* ========= MAIN CONTENT - 4.USP (features) ========== */
 .features {
     background-color: var(--mint-50); /* Choose the section's background color */
-    padding: 3rem 1.5rem; /* Padding in the section (3rem for top & bottom, 1.5rem for left and right) */
+    padding: 4rem 1.5rem; /* Padding in the section (3rem for top & bottom, 1.5rem for left and right) */
 }
 
 .features__inner { /* Container for the feature cards */
@@ -482,6 +486,7 @@ p {
 .feature-card__text p {
     margin: 0;
     text-align: left;
+    color: var(--gray-600);
 }
 
 @media (max-width: 800px) {
