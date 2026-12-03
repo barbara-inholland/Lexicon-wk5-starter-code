@@ -305,7 +305,7 @@ button:focus-visible,
 
 .hero__banner {
     padding: 0.25rem 0.75rem;
-    border-radius: 0.5rem;
+    border-radius: 0.25rem;
     background-color: var(--purple-100);
     color: var(--purple-800);
     font-size: 0.875rem;
@@ -438,6 +438,12 @@ button:focus-visible,
     gap: 1.5rem; /* Horizontal and vertical space between the cards */
 }
 
+.event-card {
+    border: 1px solid var(--gray-300);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
 .event-card img {
     display: block; /* Removes the default inline spacing below images */
     width: 100%; /* Makes the image take up the full width of its container (card) */
@@ -445,19 +451,56 @@ button:focus-visible,
     object-fit: cover; /* Fills the area (container), cropping if necessary */
 }
 
+.event-card__category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.event-card__category--concert {
+    background-color: var(--purple-100);
+    color: var(--purple-800);
+}
+
+.event-card__category--market {
+    background-color: var(--emerald-100);
+    color: var(--emerald-800);
+}
+
+.event-card__category--workshop {
+    background-color: var(--orange-100);
+    color: var(--orange-800);
+}
+
+.event-card__category--family {
+    background-color: var(--pink-100);
+    color: var(--pink-800);
+}
+
+.event-card__category--sport {
+    background-color: var(--blue-100);
+    color: var(--blue-800);
+}
+
 .event-card__details { /* Container for category and date (for styling) */
     display: flex; /* Places category and date on one row*/
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.75rem; /* Adds space above the details (so image doesn't touch it) */
+    padding: 0.75rem 1rem 0;
+    /*margin-top: 0.75rem 1rem 0; Adds space top (0.75), right-left (1), bottom (0) of the details (so image doesn't touch it) */
 }
 
 .event-card h3 {
-    margin: 0.5rem 0; /* Adds vertical space around the heading (0.5 for top and bottom, 0 for left and right) */
+    margin: 0.5rem 1rem; /* Heading, adds top-bottom (0.5) and left-right (1) */
 }
 
 .event-card__location {
     margin: 0; /* Removes the browser's default paragraph margin */
+    padding: 0 1rem 1rem;
 }
 
 @media (max-width: 700px) { /* Check viewport width: screen is 700px or smaller, the grid will have 2 columns instead of 3 */

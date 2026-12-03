@@ -141,22 +141,31 @@
                     span = for marking the category separately from the date
                     time datetime = readable for both people (layout, May 24, 2027) and machines (2027-05-26) 
                     heading h3, as the event title is a subheading of the section heading h2
-                    p class = for styling the location of the event -->
+                    p class = for styling the location of the event 
+                    
+                    Styling for categories:
+                    event-card__category
+                        event-card__category--family
+                        event-card__category--sport
+                        event-card__category--workshop
+                        event-card__category--market
+                        event-card__category--concert
+                    -->
 
                 <article class="event-card">
-                    <img src="images/Castle.jpg" alt="Majestic castle of Pustervik">
+                    <img src="images/Castle.jpg" alt="Pustervik Castle">
                     <div class="event-card__details">
-                        <span class="event-card__category">Family</span>
+                        <span class="event-card__category event-card__category--concert">Concert</span>
                         <time datetime="2027-05-24">May 24, 2027</time>
                     </div>
-                    <h3>Visit Pustervik Castle</h3>
+                    <h3>Concert at Pustervik Castle</h3>
                     <p class="event-card__location">Pustervik, Göteborg</p>
                 </article>
                 
                 <article class="event-card">
                     <img src="images/Dawn walk.jpg" alt="Dawn walk in the park">
                     <div class="event-card__details">
-                        <span class="event-card__category">Sport</span>
+                        <span class="event-card__category event-card__category--sport">Sport</span>
                         <time datetime="2027-05-25">May 25, 2027</time>
                     </div>
                     <h3>Early morning walk</h3>
@@ -166,7 +175,7 @@
                 <article class="event-card">
                     <img src="images/Online workshop.jpg" alt="Online workshop on digital marketing">
                     <div class="event-card__details">
-                        <span class="event-card__category">Workshop</span>
+                        <span class="event-card__category event-card__category--workshop">Workshop</span>
                         <time datetime="2027-05-26">May 26, 2027</time>
                     </div>
                     <h3>Online Workshop: Digital Marketing</h3>
@@ -176,7 +185,7 @@
                 <article class="event-card">
                     <img src="images/Innercore.jpg" alt="See the light at the end of the tunnel">
                     <div class="event-card__details">
-                        <span class="event-card__category">Workshop</span>
+                        <span class="event-card__category event-card__category--workshop">Workshop</span>
                         <time datetime="2027-05-26">May 26, 2027</time>
                     </div>
                     <h3>Innercore: See the Light</h3>
@@ -184,22 +193,22 @@
                 </article>
 
                 <article class="event-card">
-                    <img src="images/Tea ceremony.jpg" alt="Drinking a cup of tea together">
+                    <img src="images/Tea ceremony.jpg" alt="Tea pot filled with tea">
                     <div class="event-card__details">
-                        <span class="event-card__category">Family</span>
+                        <span class="event-card__category event-card__category--market">Market</span>
                         <time datetime="2027-06-01">June 1, 2027</time>
                     </div>
-                    <h3>Tea Ceremony</h3>
+                    <h3>Taste & buy tea</h3>
                     <p class="event-card__location">Slottsskogen, Göteborg</p>
                 </article>
 
                  <article class="event-card">
                     <img src="images/Forest stroll.jpg" alt="Path next to the forest">
                     <div class="event-card__details">
-                        <span class="event-card__category">Sport</span>
+                        <span class="event-card__category event-card__category--family">Family</span>
                         <time datetime="2027-05-26">May 26, 2027</time>
                     </div>
-                    <h3>Forest Stroll</h3>
+                    <h3>Family friendly walk</h3>
                     <p class="event-card__location">Pustervik, Göteborg</p>
                 </article>
             </div>
