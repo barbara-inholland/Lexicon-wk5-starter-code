@@ -185,6 +185,7 @@ p {
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer; /* Shows a pointer cursor over the button. */
+    transition: background-color 160ms ease; /* Smooth transition for background color changes on hover or focus. */
 }
 
 .btn--primary {
@@ -193,10 +194,18 @@ p {
     color: var(--white);
 }
 
+.btn--primary:hover {
+    background-color: var(--purple-800);
+}
+
 .btn--secondary {
     background-color: var(--white);
     color: var(--purple-600);
     border: 1px solid var(--purple-600);
+}
+
+.btn--secondary:hover {
+    background-color: var(--purple-100);
 }
 
 /* Keyboard focus indicator for links, buttons, and icons */
