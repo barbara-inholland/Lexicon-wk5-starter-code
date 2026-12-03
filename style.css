@@ -457,6 +457,37 @@ button:focus-visible,
     height: 100%;
 }
 
+@media (min-width: 801px) and (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        padding-inline-end: 20%; /* Keeps the heading to about four fifths of the row */
+    }
+
+    .hero__images {
+        grid-template-columns: 1fr 0.6fr 0.8fr; /* Left square, narrower middle, wider right */
+        gap: 1rem;
+        justify-self: stretch;
+        max-width: none;
+    }
+
+    .hero__stack {
+        display: contents; /* Lets the two right images sit in the same row as the left image */
+    }
+
+    .hero__image--rectangle {
+        height: auto;
+        aspect-ratio: 1 / 1; /* The left image is square and sets the row height */
+    }
+
+    .hero__stack .hero__image {
+        height: 100%; /* Stretches the other two images to the same height */
+        aspect-ratio: auto;
+    }
+}
+
 @media (max-width: 800px) {
     .hero {
         grid-template-columns: 1fr;
@@ -528,6 +559,26 @@ button:focus-visible,
     background-color: var(--white);
     color: var(--gray-900);
     font-family: inherit; /* use the page font */ 
+}
+
+@media (min-width: 801px) and (max-width: 1024px) { 
+    .event-finder form {
+        display: flex;
+        flex-wrap: wrap; /* Lets the date field and button move to the second row */
+    }
+
+    .event-finder form > div:not(:last-of-type) { /* AI suggestion */
+        flex: 1 1 calc(50% - 0.5rem); /* Search and category share the first row */
+    }
+
+    .event-finder form > div:last-of-type {
+        flex: 1 1 0; /* Date field fills the rest of the second row */
+        min-width: 0;
+    }
+
+    .event-finder form > button {
+        flex: 0 0 auto; /* Button keeps its normal width */
+    }
 }
 
 @media (max-width: 800px) {
@@ -685,6 +736,12 @@ button:focus-visible,
     color: var(--gray-600);
 }
 
+@media (min-width: 801px) and (max-width: 1024px) {
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Two cards per row on tablet */
+    }
+}
+
 @media (max-width: 800px) { /* Check viewport width: screen is 800px or smaller, the grid will have 2 columns instead of 3 */
     .event-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -764,6 +821,19 @@ button:focus-visible,
     margin: 0;
     text-align: left;
     color: var(--gray-600);
+}
+
+@media (min-width: 801px) and (max-width: 1024px) {
+    .feature-card {
+        flex-direction: column; /* Stacks the icon above the text */
+        align-items: center; /* Centres the icon and text block within the card */
+    justify-content: flex-start; /* Aligns the icon and text to the top of each card */
+    }
+
+    .feature-card__text h3,
+    .feature-card__text p {
+        text-align: center; /* Centres the heading and paragraph text */
+    }
 }
 
 @media (max-width: 800px) {
@@ -883,6 +953,13 @@ button:focus-visible,
     font-style: normal;
 }
 
+@media (min-width: 801px) and (max-width: 1024px) {
+    .footer-brand__description {
+        max-width: none; /* Lets the description fill the brand column */
+        margin-right: 2rem; /* Keeps a small space between the text and the navigation */
+    }
+}
+
 @media (max-width: 800px) {
     .site-footer {
     padding-top: 4rem;
@@ -896,13 +973,14 @@ button:focus-visible,
     .footer-brand {
         grid-column: 1 / -1;
     }
+
+    .footer-brand__description {
+        max-width: none; /* Lets the description use the full width of the footer */
+        margin-right: 2rem; /* Keeps some space on the right, as on tablet */
+    }
 }
 
 @media (max-width: 480px) {
-    .site-footer__inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .footer-social svg { /* Shrinks the social media icons in the footer on smaller screens (on desktop 2.5 rem) */
     width: 1.25rem;
     height: 1.25rem;
