@@ -488,6 +488,7 @@ button:focus-visible,
 
 .feature-card { /* Block containing an icon and text */
     display: flex; /* The children (icon and text block) get a flex layout, are displayed on one row */
+    justify-content: center; 
     align-items: flex-start; /* Keeps the icon aligned with the top of the text */
     gap: 1rem;
 }
@@ -505,6 +506,10 @@ button:focus-visible,
 .feature-card__icon svg { /* The icon drawing inside feature-card__icon */
     width: 1.75rem;
     height: 1.75rem;
+}
+
+.feature-card__text {
+    max-width: 16rem;
 }
 
 .feature-card__text h3 {
