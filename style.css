@@ -418,9 +418,23 @@ button:focus-visible,
         grid-template-columns: 1fr;
     }
 
-    .hero__image--rectangle {
+   /* .hero__image--rectangle {
         height: auto;
         aspect-ratio: 400 / 832;
+    }*/
+    .hero__images {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .hero__stack { /* A+B&C (the rectangular and the two square images) become one. Group the two images in the stack together, so they are treated as one item in the grid  */
+        display: contents; /* Turns A+B&C, A+B+C.  Makes the stack disappear, so the two images are treated as one item in the grid */
+    }
+
+    .hero__image,
+    .hero__image--rectangle {
+        height: auto;
+        aspect-ratio: 1 / 1; /* Makes (all) images square (1:1) instead of rectangular (4:3) */
     }
 }
 
