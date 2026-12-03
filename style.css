@@ -487,6 +487,22 @@ button:focus-visible,
     font: inherit; /* use the page font */ 
 }
 
+@media (max-width: 700px) {
+    
+    .event-finder {
+    padding-inline: 3rem;
+    }
+
+    .event-finder form {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .event-finder form > button {
+        width: 100%;
+    }
+}
+
 /* ========= MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS ========== */
 .popular-events { /* Section for popular events */
     max-width: 78rem; /* Maximum width of the section, similar to the hero and event finder */
