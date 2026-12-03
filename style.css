@@ -368,7 +368,7 @@ button:focus-visible,
     color: var(--purple-800);
     font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em; 
     text-transform: uppercase;
 }
 
@@ -580,13 +580,13 @@ button:focus-visible,
     outline-offset: 2px;
 }
 
-.event-card__category {
+.event-card__category { /* Same styling as the hero banner, but with different colors for each category */
     display: inline-block;
     padding: 0.25rem 0.75rem;
     border-radius: 0.25rem;
     font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.01em; 
     text-transform: uppercase;
 }
 
@@ -640,6 +640,10 @@ button:focus-visible,
 @media (max-width: 700px) { /* Check viewport width: screen is 700px or smaller, the grid will have 2 columns instead of 3 */
     .event-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+     .popular-events {
+        padding-bottom: 2rem;
     }
 }
 
