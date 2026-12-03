@@ -442,6 +442,7 @@ button:focus-visible,
     border: 1px solid var(--gray-300);
     border-radius: 0.75rem;
     overflow: hidden;
+    position: relative;
 }
 
 .event-card img {
@@ -449,6 +450,38 @@ button:focus-visible,
     width: 100%; /* Makes the image take up the full width of its container (card) */
     aspect-ratio: 16 / 9; /* Landscape, keeps the image in proportion */
     object-fit: cover; /* Fills the area (container), cropping if necessary */
+}
+
+/* CSS code for heart icon suggested by AI */
+.event-card__favorite {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.event-card__favorite svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.event-card__favorite:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
 }
 
 .event-card__category {
@@ -495,12 +528,17 @@ button:focus-visible,
 }
 
 .event-card h3 {
-    margin: 0.5rem 1rem; /* Heading, adds top-bottom (0.5) and left-right (1) */
+    margin: 0.75rem 1rem; /* Heading, adds top-bottom (0.5) and left-right (1) */
 }
 
 .event-card__location {
     margin: 0; /* Removes the browser's default paragraph margin */
     padding: 0 1rem 1rem;
+}
+
+.event-card__details time,
+.event-card__location {
+    color: var(--gray-600);
 }
 
 @media (max-width: 700px) { /* Check viewport width: screen is 700px or smaller, the grid will have 2 columns instead of 3 */
