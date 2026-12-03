@@ -45,6 +45,9 @@
 
     /* Spacing */
     --spacing: 0.25rem;
+
+    /* Font sizes */
+    --font-size-s-mobile: 0.8rem;
 }
 
 /* ========= RESET - Remove default browser styles ========== */
@@ -418,10 +421,10 @@ button:focus-visible,
         grid-template-columns: 1fr;
     }
 
-   /* .hero__image--rectangle {
-        height: auto;
-        aspect-ratio: 400 / 832;
-    }*/
+    .hero h1 {
+    font-weight: 700;
+    }
+
     .hero__images {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.5rem;
@@ -493,6 +496,10 @@ button:focus-visible,
     padding-inline: 3rem;
     }
 
+    .event-finder h2 {
+    font-size: 1.5rem;
+    }
+
     .event-finder form {
         grid-template-columns: 1fr;
         align-items: stretch;
@@ -501,6 +508,7 @@ button:focus-visible,
     .event-finder form > button {
         width: 100%;
     }
+ 
 }
 
 /* ========= MAIN CONTENT - 3.POPULAR EVENTS - GRID FOR EVENT CARDS ========== */
@@ -642,8 +650,22 @@ button:focus-visible,
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-     .popular-events {
+    .popular-events {
         padding-bottom: 2rem;
+    }
+
+    .popular-events__header a {
+    font-size: var(--font-size-s-mobile); /* Reduces the font size of the "See all events" link to 0.8rem on smaller screens */
+    }
+    
+    .event-card h3 {
+    font-size: 1rem; /* Reduces the font size of the event title to 1rem on smaller screens */
+    }
+
+    .event-card__details time,
+    .event-card__location,
+    .event-card__category {
+    font-size: var(--font-size-s-mobile);
     }
 }
 
@@ -722,13 +744,21 @@ button:focus-visible,
         border: 0;
     
     }
-     .feature-card {
+    .feature-card {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
 
-     .feature-card__text h3,
+    .feature-card__text h3 {
+    font-size: var(--font-size-s-mobile);
+    }
+
+    .feature-card__text p {
+    font-size: var(--font-size-s-mobile);
+    }
+
+    .feature-card__text h3,
     .feature-card__text p {
         text-align: center;
     }
@@ -849,6 +879,17 @@ button:focus-visible,
     .site-footer__inner {
         grid-template-columns: 1fr;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand__description,
+    .footer-column a,
+    .footer-column address,
+    .footer-column__title {
+        font-size: var(--font-size-s-mobile);
+    }
+    
+    .footer-brand__logo h2 {
+    font-size: 1.25rem;
     }
 
     .footer-column:last-child { 
