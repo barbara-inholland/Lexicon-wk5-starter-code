@@ -831,6 +831,10 @@ button:focus-visible,
 }
 
 @media (max-width: 800px) {
+    .site-footer {
+    padding-top: 4rem;
+    }
+
     .site-footer__inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2.5rem 2rem;
@@ -844,5 +848,10 @@ button:focus-visible,
 @media (max-width: 480px) {
     .site-footer__inner {
         grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-column:last-child { 
+    grid-column: 1 / -1; /* Makes the last column (contact details) span the full width of the grid on small screens */
     }
 }
