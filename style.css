@@ -1,12 +1,12 @@
-/* To be developed (latest update: 2026-12-02:
-1. DONE - Finish basic css styling for the website, including layout, typography, colors, and spacing. This includes creating a consistent design system and ensuring that the website is visually appealing and easy to navigate.
-2. Accesibility: Ensure that the website is accessible to all users, including those with disabilities. This includes using semantic HTML, providing alternative text for images, and ensuring sufficient color contrast.
-3. Responsiveness: Ensure that the website is responsive and provides a good user experience on all device sizes. This includes using flexible layouts, media queries, and scalable images.
-4. Darkmode: Implement a dark mode option for users who prefer a darker color scheme. This can be achieved using CSS media queries or a toggle switch that changes the theme. 
-5. Code cleanup: Remove any unused or redundant code to improve maintainability and performance. Possibly remove comments that are added for learning purposes, and ensure that the code is well-organized and easy to read.
+/* Future improvements - To be developed (latest update: 2026-12-03)
+- Add darkmode
+- Increased accessibility, e.g. color setting for colorblind users, and more focus indicators
+- Code cleanup - routine check for unused code, comments, and organization
 */
 
-/* Media queries are mentioned in their respective sections, but can be moved to the bottom of the file if desired. */
+/* Remarks:
+- Media queries are mentioned in their respective sections, but can be moved to the bottom of the file if desired.
+- Font size defined on group level */
 
 :root {
     /* Fonts */
@@ -46,8 +46,13 @@
     /* Spacing */
     --spacing: 0.25rem;
 
-    /* Font sizes */
-    --font-size-s-mobile: 0.8rem;
+
+    /* FONT SIZES */
+    --font-size-small: 0.8rem; 
+    --font-size-normal: 1rem;
+    --font-size-big: 1.25rem;
+    --font-size-h2: 1.75rem;
+    --font-size-hero: clamp(2.75rem, 4vw, 3.5rem);
 }
 
 /* ========= RESET - Remove default browser styles ========== */
@@ -162,20 +167,7 @@ p {
     grid-template-columns: inherit;
 }
 
-
-/* Screen-reader utility (Visually Hidden) */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
+/* ========= BUTTONS ========== */
 /* Shared primary BUTTON for the header, hero, and event finder */
 .btn {
     display: inline-flex;
@@ -211,6 +203,51 @@ p {
 
 .btn--secondary:hover {
     background-color: var(--purple-100);
+}
+
+/* ========= FONT SIZES ========== */
+/* Group: normal */
+.site-nav a,
+.hero__text,
+.event-card h3,
+.event-finder label,
+.event-finder input,
+.event-finder select,
+.feature-card__text p,
+.feature-card__text h3,
+.footer-column__title {
+    font-size: var(--font-size-normal);
+}
+
+/* Group: small */
+.hero__banner,
+.popular-events__header a,
+.event-card__category,
+.event-card__location,
+.event-card__details time,
+.footer-brand__description,
+.footer-column a,
+.footer-column address {
+    font-size: var(--font-size-small);
+}
+
+/* Hero heading */
+.hero h1 {
+    font-size: var(--font-size-hero);
+}
+
+/* ========== ACCESSIBILITY ========== */
+/* Screen-reader utility (Visually Hidden) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* Keyboard focus indicator for links, buttons, and icons */
@@ -255,8 +292,10 @@ button:focus-visible,
 }
 
 .site-header__name {
-    font-size: 1.25rem;
+    font-family: var(--font-poppins);
+    font-size: var(--font-size-h2);
     font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .site-nav ul {
@@ -369,14 +408,13 @@ button:focus-visible,
     border-radius: 0.25rem;
     background-color: var(--purple-100);
     color: var(--purple-800);
-    font-size: 0.875rem;
+    font-size: var(--font-size-small);
     font-weight: 600;
     letter-spacing: 0.01em; 
     text-transform: uppercase;
 }
 
-.hero h1 {
-    font-size: clamp(2.75rem, 4vw, 3.5rem);
+.hero h1 { /* Font size set on group level */ 
     font-weight: 900; /* maximum boldness */
     margin-block: 0.5rem;
 }
@@ -454,9 +492,8 @@ button:focus-visible,
     margin-inline: auto;
 }
 
-.event-finder h2 {
+.event-finder h2 { /* font size set on group level */
     margin-bottom: 1.5rem;
-    font-size: 1.75rem;
 }
 
 .event-finder form { 
@@ -487,7 +524,7 @@ button:focus-visible,
     border-radius: 0.5rem;
     background-color: var(--white);
     color: var(--gray-900);
-    font: inherit; /* use the page font */ 
+    font-family: inherit; /* use the page font */ 
 }
 
 @media (max-width: 800px) {
@@ -519,7 +556,7 @@ button:focus-visible,
 }
 
 .popular-events h2 {
-    font-size: 1.75rem;
+    font-size: var(--font-size-h2); /* Font size set on group level */
 }
 
 .popular-events__header {
@@ -592,7 +629,7 @@ button:focus-visible,
     display: inline-block;
     padding: 0.25rem 0.75rem;
     border-radius: 0.25rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-small);
     font-weight: 600;
     letter-spacing: 0.01em; 
     text-transform: uppercase;
@@ -655,7 +692,7 @@ button:focus-visible,
     }
 
     .popular-events__header a {
-    font-size: var(--font-size-s-mobile); /* Reduces the font size of the "See all events" link to 0.8rem on smaller screens */
+    font-size: var(--font-size-small); /* Reduces the font size of the "See all events" link to 0.8rem on smaller screens */
     }
     
     .event-card h3 {
@@ -665,11 +702,11 @@ button:focus-visible,
     .event-card__details time,
     .event-card__location,
     .event-card__category {
-    font-size: var(--font-size-s-mobile);
+    font-size: var(--font-size-small);
     }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 480px) {
     .event-grid {
         grid-template-columns: 1fr;
     }
@@ -738,12 +775,8 @@ button:focus-visible,
         text-align: center;
     }
 
-    .feature-card__text h3 {
-    font-size: var(--font-size-s-mobile);
-    }
-
     .feature-card__text p {
-    font-size: var(--font-size-s-mobile);
+    font-size: var(--font-size-small);
     }
 
     .feature-card__text h3,
@@ -786,7 +819,7 @@ button:focus-visible,
 
 .footer-brand__logo h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: var(--font-size-h2);
 }
 
 .footer-brand__icon {
@@ -822,7 +855,6 @@ button:focus-visible,
 .footer-column__title {
     margin: 0 0 1rem;
     color: var(--gray-300);
-    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -874,10 +906,8 @@ button:focus-visible,
     }
 
     .footer-brand__description,
-    .footer-column a,
-    .footer-column address,
-    .footer-column__title {
-        font-size: var(--font-size-s-mobile);
+    .footer-column a {
+        font-size: var(--font-size-small);
     }
     
     .footer-brand__logo h2 {
