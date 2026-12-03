@@ -354,7 +354,7 @@ button:focus-visible,
     display: none; /* Hides the hamburger menu button on desktop */
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1024px) { /* Same for tablet and mobile view */
     .site-nav {
     display: none;
     }
