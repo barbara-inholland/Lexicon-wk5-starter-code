@@ -881,6 +881,11 @@ button:focus-visible,
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .footer-social svg { /* Shrinks the social media icons in the footer on smaller screens (on desktop 2.5 rem) */
+    width: 1.25rem;
+    height: 1.25rem;
+    }
+
     .footer-brand__description,
     .footer-column a,
     .footer-column address,
